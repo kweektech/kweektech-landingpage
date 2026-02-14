@@ -1,0 +1,38 @@
+import React, { useEffect, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
+
+import WelcomeScreen from '../components/UI/WelcomeScreen'
+import Hero from '../components/Sections/Hero'
+import Solutions from '../components/Sections/Solutions'
+/* import Services from '../components/Sections/Services' */
+import TechStack from '../components/Sections/TechStack'
+import Industries from '../components/Sections/Industries'
+import Methodology from '../components/Sections/Methodology'
+import Contact from '../components/Sections/Contact'
+
+export default function Home() {
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setIsLoading(false)
+    }, 3500)
+
+    return () => {
+      window.clearTimeout(timer)
+    }
+  }, [])
+
+  return (
+    <>
+      <AnimatePresence>{isLoading && <WelcomeScreen />}</AnimatePresence>
+      <Hero />
+      <Solutions />
+      {/* <Services /> */}
+      <TechStack />
+      <Industries />
+      <Methodology />
+      <Contact />
+    </>
+  )
+}

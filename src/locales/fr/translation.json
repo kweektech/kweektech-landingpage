@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "solutions": "Solutions",
+    "services": "Services",
+    "stack": "Stack",
+    "industries": "Secteurs",
+    "methodology": "Méthodologie",
+    "contact": "Contact",
+    "cert": "Certificat",
+    "start": "Démarrer"
+  },
+  "hero": {
+    "badgeNew": "NOUVEAU",
+    "badgeText": "Une façon plus rapide de construire",
+    "headline1": "Nous concevons et livrons",
+    "headlineBrand": "des produits digitaux",
+    "subheadline": "Des solutions web, mobile et IA conçues pour la performance et la clarté.",
+    "ctaPrimary": "Lancer un projet",
+    "ctaSecondary": "Voir les services"
+  },
+  "welcome": {
+    "title": "Bienvenue",
+    "subtitle": "Chargement de l'expérience..."
+  },
+  "industries": {
+    "kicker": "Secteurs",
+    "title": "Pensé pour votre activité",
+    "subtitle": "Des solutions adaptées aux opérations du terrain.",
+    "items": {
+      "horeca": {
+        "title": "HoReCa",
+        "description": "Commande, menus et paiements pour restaurants et cafés.",
+        "features": ["Menus QR", "Commande mobile", "Analytique"]
+      },
+      "fitness": {
+        "title": "Fitness",
+        "description": "Abonnements, planning et engagement pour salles de sport.",
+        "features": ["Espace membre", "Réservation cours", "Suivi progression"]
+      },
+      "retail": {
+        "title": "Retail",
+        "description": "Commerce moderne et outils opérationnels.",
+        "features": ["Intégrations POS", "Gestion catalogue", "Insights clients"]
+      },
+      "logistics": {
+        "title": "Logistique",
+        "description": "Inventaire, suivi et automatisation des workflows.",
+        "features": ["Contrôle stock", "Alertes", "Rapports"]
+      },
+      "custom": {
+        "title": "Sur mesure",
+        "description": "Une solution conçue autour de vos processus.",
+        "features": ["Découverte", "Design", "Livraison"]
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Parlez-nous de votre projet, nous revenons vers vous rapidement.",
+    "email": "Email",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "addressValue": "Bruxelles, Belgique",
+    "form": {
+      "name": "Nom",
+      "namePlaceholder": "Votre nom",
+      "email": "Email",
+      "emailPlaceholder": "vous@exemple.com",
+      "message": "Message",
+      "messagePlaceholder": "Comment pouvons-nous aider ?",
+      "submit": "Envoyer"
+    }
+  },
+  "footer": {
+    "home": "Accueil",
+    "services": "Services",
+    "contact": "Contact",
+    "legal": "Mentions légales",
+    "rights": "© Kweektech. Tous droits réservés."
+  },
+  "cert": {
+    "title": "Vérification de certificat",
+    "subtitle": "Vérifiez un certificat à partir de son identifiant.",
+    "inputLabel": "ID du certificat",
+    "inputPlaceholder": "Entrez l'ID du certificat",
+    "search": "Rechercher",
+    "helper": "Saisissez un ID pour vérifier un certificat.",
+    "loading": "Recherche...",
+    "notFound": "Aucun certificat trouvé.",
+    "error": "Une erreur est survenue. Veuillez réessayer plus tard.",
+    "configMissing": "La vérification de certificat n'est pas configurée sur ce déploiement.",
+    "resultTitle": "Résultat",
+    "verified": "Vérifié"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "solutions": "Solutions",
+    "services": "Services",
+    "stack": "Tech Stack",
+    "industries": "Industries",
+    "methodology": "Methodology",
+    "contact": "Contact",
+    "cert": "Certificate",
+    "start": "Start"
+  },
+  "hero": {
+    "badgeNew": "NEW",
+    "badgeText": "A faster way to build",
+    "headline1": "We design and build",
+    "headlineBrand": "digital products",
+    "subheadline": "Web, mobile, and AI solutions crafted for performance and clarity.",
+    "ctaPrimary": "Get started",
+    "ctaSecondary": "See services"
+  },
+  "welcome": {
+    "title": "Welcome",
+    "subtitle": "Loading experience..."
+  },
+  "industries": {
+    "kicker": "Industries",
+    "title": "Built for your business",
+    "subtitle": "Solutions tailored to real-world operations.",
+    "items": {
+      "horeca": {
+        "title": "HoReCa",
+        "description": "Ordering, menus, and payments for restaurants and cafés.",
+        "features": ["QR menus", "Mobile ordering", "Analytics"]
+      },
+      "fitness": {
+        "title": "Fitness",
+        "description": "Membership, scheduling, and engagement for gyms.",
+        "features": ["Member portal", "Class booking", "Progress tracking"]
+      },
+      "retail": {
+        "title": "Retail",
+        "description": "Modern commerce and operations tooling.",
+        "features": ["POS integrations", "Catalog management", "Customer insights"]
+      },
+      "logistics": {
+        "title": "Logistics",
+        "description": "Inventory, tracking, and workflow automation.",
+        "features": ["Stock control", "Alerts", "Reporting"]
+      },
+      "custom": {
+        "title": "Custom",
+        "description": "A solution designed around your process.",
+        "features": ["Discovery", "Design", "Delivery"]
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Tell us about your project and we’ll get back to you quickly.",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "addressValue": "Brussels, Belgium",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "message": "Message",
+      "messagePlaceholder": "How can we help?",
+      "submit": "Send"
+    }
+  },
+  "footer": {
+    "home": "Home",
+    "services": "Services",
+    "contact": "Contact",
+    "legal": "Legal",
+    "rights": "© Kweektech. All rights reserved."
+  },
+  "cert": {
+    "title": "Certificate Verification",
+    "subtitle": "Verify a certificate by its ID.",
+    "inputLabel": "Certificate ID",
+    "inputPlaceholder": "Enter certificate ID",
+    "search": "Search",
+    "helper": "Enter an ID to verify a certificate.",
+    "loading": "Searching...",
+    "notFound": "No certificate found.",
+    "error": "Something went wrong. Please try again later.",
+    "configMissing": "Certificate verification isn't configured on this deployment.",
+    "resultTitle": "Result",
+    "verified": "Verified"
+  }
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KweekTech Background Replica</title>
+    <style>
+        /* 1. BASE STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #000; /* Deep black background */
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        /* 2. THE BACKGROUND CONTAINER */
+        .hero-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 70%, #1a0033 0%, #000 70%);
+        }
+
+        /* 3. THE LIGHT PILLARS (Canvas) */
+        #streak-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* 4. THE PURPLE ARC & BOTTOM GLOW */
+        .glow-elements {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .arc {
+            position: absolute;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.6) 0%, transparent 75%);
+            filter: blur(80px);
+            border-radius: 50%;
+        }
+
+        .bottom-line-glow {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to top, rgba(123, 31, 162, 0.5), transparent);
+        }
+
+        /* 5. CONTENT OVERLAY */
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 20px;
+            color: #aaa;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .brand-text {
+            display: block;
+            background: linear-gradient(90deg, #4facfe 0%, #ee0979 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: white;
+            color: black;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="hero-wrapper">
+        <canvas id="streak-canvas"></canvas>
+
+        <div class="glow-elements">
+            <div class="arc"></div>
+            <div class="bottom-line-glow"></div>
+        </div>
+
+        <div class="content">
+            <div class="badge">NEW L'avenir de la technologie →</div>
+            <h1>Innovez avec <br><span class="brand-text">KWEEKTECH</span></h1>
+            <p>Nous créons des expériences numériques qui s'alignent sur votre vision. Priorisez ce qui compte, optimisez votre flux de travail et concentrez-vous sur le succès.</p>
+            
+            <div class="btn-group">
+                <a href="#" class="btn-primary">Commencer le projet →</a>
+                <a href="#" class="btn-secondary">Nos Services</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('streak-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height, streaks;
+
+        function initCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            streaks = [];
+            for(let i = 0; i < 60; i++) {
+                streaks.push(new Streak());
+            }
+        }
+
+        class Streak {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.w = 1.2; // Thin pillars
+                this.h = Math.random() * 250 + 50; // Variable height
+                this.speed = Math.random() * 0.4 + 0.1;
+                this.alpha = 0;
+                this.targetAlpha = Math.random() * 0.4;
+                this.fadingIn = true;
+            }
+
+            update() {
+                this.y -= this.speed;
+                
+                // Fade in and out logic
+                if (this.fadingIn) {
+                    this.alpha += 0.005;
+                    if (this.alpha >= this.targetAlpha) this.fadingIn = false;
+                } else {
+                    this.alpha -= 0.005;
+                    if (this.alpha <= 0) this.reset();
+                }
+
+                if (this.y + this.h < 0) this.y = height;
+            }
+
+            draw() {
+                let gradient = ctx.createLinearGradient(this.x, this.y, this.x, this.y + this.h);
+                gradient.addColorStop(0, 'transparent');
+                gradient.addColorStop(0.5, `rgba(130, 0, 255, ${this.alpha})`);
+                gradient.addColorStop(1, 'transparent');
+
+                ctx.fillStyle = gradient;
+                ctx.fillRect(this.x, this.y, this.w, this.h);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            streaks.forEach(s => {
+                s.update();
+                s.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        animate();
+    </script>
+</body>
+</html>
