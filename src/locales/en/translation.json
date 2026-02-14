@@ -7,13 +7,14 @@
     "methodology": "Methodology",
     "contact": "Contact",
     "cert": "Certificate",
+    "linktree": "Linktree",
     "start": "Start"
   },
   "hero": {
     "badgeNew": "NEW",
     "badgeText": "A faster way to build",
-    "headline1": "We design and build",
-    "headlineBrand": "digital products",
+    "headline1": "Innovate with",
+    "headlineBrand": "Kweektech",
     "subheadline": "Web, mobile, and AI solutions crafted for performance and clarity.",
     "ctaPrimary": "Get started",
     "ctaSecondary": "See services"
@@ -91,5 +92,15 @@
     "configMissing": "Certificate verification isn't configured on this deployment.",
     "resultTitle": "Result",
     "verified": "Verified"
+  },
+  "linktree": {
+    "title": "Contact",
+    "subtitle": "All the ways to reach KweekTech.",
+    "email": "Email",
+    "phone": "Phone",
+    "website": "Website",
+    "socials": "Socials",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
   }
 }

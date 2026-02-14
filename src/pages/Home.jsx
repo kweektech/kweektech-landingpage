@@ -11,9 +11,21 @@ import Methodology from '../components/Sections/Methodology'
 import Contact from '../components/Sections/Contact'
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(() => {
+    try {
+      return !window.sessionStorage.getItem('kweek_welcome_shown')
+    } catch {
+      return true
+    }
+  })
 
   useEffect(() => {
+    if (!isLoading) return
+    try {
+      window.sessionStorage.setItem('kweek_welcome_shown', '1')
+    } catch {
+    }
+
     const timer = window.setTimeout(() => {
       setIsLoading(false)
     }, 3500)
@@ -21,7 +33,7 @@ export default function Home() {
     return () => {
       window.clearTimeout(timer)
     }
-  }, [])
+  }, [isLoading])
 
   return (
     <>

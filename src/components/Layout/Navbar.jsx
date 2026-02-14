@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import logo from '../../assets/logo.png';
 import Icon from '../UI/Icon';
 
@@ -37,34 +37,34 @@ const Navbar = () => {
 
   const navLinks = [
     { name: t('nav.solutions'), href: `${baseHref}#solutions` },
-    { name: t('nav.services'), href: `${baseHref}#services` },
     { name: t('nav.stack'), href: `${baseHref}#stack` },
     { name: t('nav.industries'), href: `${baseHref}#industries` },
     { name: t('nav.methodology'), href: `${baseHref}#methodology` },
     { name: t('nav.contact'), href: `${baseHref}#contact` },
     { name: t('nav.cert'), href: '/certificat' },
+    { name: t('nav.linktree'), href: '/linktree' },
   ];
 
   return (
     <>
       <nav className="fixed w-full z-50 top-0 pt-4 md:pt-6 px-4">
-        <div className="max-w-5xl mx-auto glass-panel rounded-full px-4 py-2 flex items-center justify-between shadow-2xl animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+        <div className="max-w-6xl mx-auto glass-panel rounded-full px-4 py-2 flex items-center justify-between shadow-2xl animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2" aria-label="Kweektech Home">
+          <Link to="/" className="flex items-center gap-2" aria-label="Kweektech Home">
             <img src={logo} alt="Kweektech Logo" width="32" height="32" className="h-8 w-auto" />
             <span className="font-oswald font-bold text-xl tracking-wide text-white">KWEEKTECH</span>
-          </a>
+          </Link>
 
           {/* Desktop Links */}
           <div className="hidden lg:flex flex-1 items-center justify-center gap-6 xl:gap-8 px-6 min-w-0">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.href}
                 className="text-sm font-medium text-gray-300 hover:text-white transition-colors whitespace-nowrap"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -92,13 +92,13 @@ const Navbar = () => {
                 EN
               </button>
             </div>
-            <a
-              href={`${baseHref}#contact`}
+            <Link
+              to={`${baseHref}#contact`}
               className="hidden lg:flex group relative items-center justify-center overflow-hidden rounded-full bg-blue-600 px-6 py-2.5 transition-transform hover:scale-105"
             >
               <span className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 transition-opacity group-hover:opacity-100"></span>
               <span className="relative text-xs font-bold uppercase tracking-wide text-white">{t('nav.start')}</span>
-            </a>
+            </Link>
 
             {/* Mobile Menu Toggle */}
             <button
@@ -148,14 +148,14 @@ const Navbar = () => {
           </button>
         </div>
         {navLinks.map((link) => (
-          <a
+          <Link
             key={link.name}
-            href={link.href}
+            to={link.href}
             onClick={closeMenu}
             className="text-3xl font-oswald font-light text-white hover:text-blue-500 transition-colors"
           >
             {link.name}
-          </a>
+          </Link>
         ))}
       </div>
     </>

@@ -7,18 +7,30 @@ export default function ScrollToHash() {
   useEffect(() => {
     if (!location.hash) return
     const id = decodeURIComponent(location.hash.slice(1))
-    const el = document.getElementById(id)
-    if (!el) return
+    let cancelled = false
+    let raf = 0
+    let tries = 0
 
-    const raf = window.requestAnimationFrame(() => {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
+    const tick = () => {
+      if (cancelled) return
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        return
+      }
+      tries += 1
+      if (tries < 20) {
+        raf = window.requestAnimationFrame(tick)
+      }
+    }
+
+    raf = window.requestAnimationFrame(tick)
 
     return () => {
-      window.cancelAnimationFrame(raf)
+      cancelled = true
+      if (raf) window.cancelAnimationFrame(raf)
     }
   }, [location.hash, location.pathname])
 
   return null
 }
-
