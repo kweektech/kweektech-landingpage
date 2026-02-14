@@ -114,7 +114,7 @@ const Navbar = () => {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 z-40 bg-black/95 backdrop-blur-xl transition-opacity duration-300 flex flex-col items-center justify-center space-y-8 ${
+        className={`fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl transition-opacity duration-300 flex flex-col items-center justify-center space-y-8 ${
           isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >

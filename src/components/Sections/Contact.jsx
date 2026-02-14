@@ -27,9 +27,9 @@ const Contact = () => {
                         <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 group-hover:bg-blue-500/20 transition-colors">
                             <Icon name="mail" className="w-6 h-6 text-blue-400" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                             <h3 className="text-white font-medium mb-1">{t('contact.email')}</h3>
-                            <a href="mailto:kweektechcontact@gmail.com" className="text-gray-400 hover:text-white transition-colors">
+                            <a href="mailto:kweektechcontact@gmail.com" className="text-gray-400 hover:text-white transition-colors break-all">
                                 kweektechcontact@gmail.com
                             </a>
                         </div>
@@ -39,13 +39,13 @@ const Contact = () => {
                         <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/20 group-hover:bg-purple-500/20 transition-colors">
                             <Icon name="phone" className="w-6 h-6 text-purple-400" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                             <h3 className="text-white font-medium mb-1">{t('contact.phone')}</h3>
                             <div className="flex flex-col gap-1">
-                                <a href="tel:+21629072208" className="text-gray-400 hover:text-white transition-colors">
+                                <a href="tel:+21629072208" className="text-gray-400 hover:text-white transition-colors break-words">
                                     +216 29072208
                                 </a>
-                                <a href="tel:+21658805779" className="text-gray-400 hover:text-white transition-colors">
+                                <a href="tel:+21658805779" className="text-gray-400 hover:text-white transition-colors break-words">
                                     +216 58805779
                                 </a>
                             </div>
@@ -56,9 +56,9 @@ const Contact = () => {
                         <div className="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20 group-hover:bg-pink-500/20 transition-colors">
                             <Icon name="mapPin" className="w-6 h-6 text-pink-400" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                             <h3 className="text-white font-medium mb-1">{t('contact.address')}</h3>
-                            <p className="text-gray-400">
+                            <p className="text-gray-400 break-words">
                                 {t('contact.addressValue')}
                             </p>
                         </div>

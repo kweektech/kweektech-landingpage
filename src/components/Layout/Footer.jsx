@@ -6,7 +6,7 @@ import logo from '../../assets/logo.png';
 const Footer = () => {
   const { t } = useTranslation();
   return (
-    <footer className="relative border-t border-white/10 bg-black pt-16 pb-8 z-50">
+    <footer className="relative border-t border-white/10 bg-black pt-16 pb-8 z-10">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
           <div className="flex items-center gap-3">
@@ -22,11 +22,9 @@ const Footer = () => {
         </div>
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 font-mono text-center md:text-left">
           <p>{t('footer.rights')}</p>
+          <p className="mt-2 md:mt-0 text-gray-500">{t('footer.madeInTunisia')}</p>
           <div className="flex gap-4 mt-4 md:mt-0 justify-center">
-            <a href="#" className="hover:text-blue-500 transition-colors" aria-label="Twitter">
-              <Icon name="twitter" size={16} />
-            </a>
-            <a href="#" className="hover:text-blue-500 transition-colors" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/company/kweektech/" className="hover:text-blue-500 transition-colors" aria-label="LinkedIn">
               <Icon name="linkedin" size={16} />
             </a>
             <a href="#" className="hover:text-blue-500 transition-colors" aria-label="Instagram">

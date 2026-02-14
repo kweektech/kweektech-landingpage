@@ -61,7 +61,7 @@
     "email": "Email",
     "phone": "Téléphone",
     "address": "Adresse",
-    "addressValue": "Bruxelles, Belgique",
+    "addressValue": "Tunisie, Monastir",
     "form": {
       "name": "Nom",
       "namePlaceholder": "Votre nom",
@@ -77,7 +77,8 @@
     "services": "Services",
     "contact": "Contact",
     "legal": "Mentions légales",
-    "rights": "© Kweektech. Tous droits réservés."
+    "rights": "© Kweektech. Tous droits réservés.",
+    "madeInTunisia": "Fait avec ❤︎⁠ en Tunisie"
   },
   "cert": {
     "title": "Vérification de certificat",
