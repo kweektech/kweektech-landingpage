@@ -1,8 +1,8 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Icon from '../components/UI/Icon'
 
-const LINKS = {
+const KWEEK_LINKS = {
   email: 'mailto:kweektechcontact@gmail.com',
   phone1: 'tel:+21629072208',
   phone2: 'tel:+21658805779',
@@ -11,107 +11,176 @@ const LINKS = {
   github: 'https://github.com/KweekTech',
 }
 
+const PARTNER_LINKS = {
+  title: 'Photo et Plus',
+  email: 'mailto:partner@example.com',
+  phone: 'tel:+21692260432',
+  displayPhone: '+216 92 260 432 / 73 370 560',
+  website: 'https://www.photoetplus.com',
+  displayWebsite: 'photoetplus.com',
+  instagram: 'https://www.instagram.com/photoetplus/',
+}
+
+const ContactItem = ({ icon, title, children, isPartner = false }) => (
+  <div
+    className={`group flex items-start gap-4 p-4 rounded-2xl transition-all duration-300 border ${
+      isPartner
+        ? 'bg-black/20 border-white/5 hover:border-white/20 hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]'
+        : 'bg-white/5 border-white/10 hover:border-blue-500/30 hover:shadow-[0_0_15px_rgba(59,130,246,0.15)]'
+    }`}
+  >
+    <div
+      className={`p-3 rounded-xl border flex items-center justify-center h-12 w-12 shrink-0 transition-colors ${
+        isPartner
+          ? 'bg-white/5 border-white/10 text-white'
+          : 'bg-blue-500/10 border-blue-500/20 text-blue-400 group-hover:bg-blue-500/20 group-hover:text-blue-300'
+      }`}
+    >
+      <Icon name={icon} size={20} />
+    </div>
+    <div className="min-w-0 flex-1">
+      <h3
+        className={`text-sm font-medium mb-1 uppercase tracking-wider ${isPartner ? 'text-gray-400' : 'text-gray-500'}`}
+      >
+        {title}
+      </h3>
+      <div className={`text-sm md:text-base break-all ${isPartner ? 'text-white' : 'text-gray-200'}`}>{children}</div>
+    </div>
+  </div>
+)
+
 export default function Linktree() {
   const { t } = useTranslation()
+  const [showCurrentPartner, setShowCurrentPartner] = useState(true)
+
+  const activePartner = showCurrentPartner ? PARTNER_LINKS : FUTURE_PARTNER_LINKS
 
   return (
-    <section className="pt-32 md:pt-40 px-6 pb-24 md:pb-32">
-      <div className="max-w-2xl mx-auto">
-        <div className="glass-panel rounded-3xl border border-white/10 p-8 md:p-12 relative overflow-hidden">
-          <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-blue-500/10 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-purple-500/10 blur-3xl" />
+    <section className="pt-32 md:pt-40 px-6 pb-24 md:pb-32 relative overflow-visible">
+      {/* Background Elements */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#1a1a40] via-[#050510] to-black -z-20"></div>
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-900/20 rounded-full blur-[100px] animate-float"></div>
 
-          <div className="relative">
-            <h1 className="text-4xl md:text-5xl font-oswald font-bold text-white mb-3">
-              {t('linktree.title')}
-            </h1>
-            <p className="text-gray-400 font-serif text-lg mb-10">{t('linktree.subtitle')}</p>
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white font-sans tracking-tight">Contact</h1>
+          <p className="text-gray-400 font-serif text-lg leading-relaxed max-w-2xl mx-auto">
+            {t('linktree.subtitle')}
+          </p>
+        </div>
 
-            <div className="space-y-4">
-              <a
-                href={LINKS.email}
-                className="flex items-center gap-4 rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white transition-colors hover:bg-white/5"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 border border-white/10">
-                  <Icon name="mail" size={18} />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-xs uppercase tracking-wider text-gray-500">{t('linktree.email')}</div>
-                  <div className="text-sm md:text-base text-gray-200 break-all">kweektechcontact@gmail.com</div>
-                </div>
+        {/* The Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          {/* Left Column (KweekTech) */}
+          <div className="glass-panel rounded-3xl p-6 md:p-8 border border-white/10 relative overflow-hidden flex flex-col gap-6">
+            {/* Gradient glow for KweekTech */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <h3 className="text-2xl font-bold text-white mb-2">KweekTech</h3>
+
+            <ContactItem icon="mail" title="Email">
+              <a href={KWEEK_LINKS.email} className="hover:text-blue-400 transition-colors">
+                kweektechcontact@gmail.com
               </a>
+            </ContactItem>
 
-              <div className="rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white">
-                <div className="flex items-center gap-4">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 border border-white/10">
-                    <Icon name="phone" size={18} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs uppercase tracking-wider text-gray-500">{t('linktree.phone')}</div>
-                    <div className="flex flex-col gap-1">
-                      <a className="text-sm md:text-base text-gray-200 hover:text-white" href={LINKS.phone1}>
-                        +216 29072208
-                      </a>
-                      <a className="text-sm md:text-base text-gray-200 hover:text-white" href={LINKS.phone2}>
-                        +216 58805779
-                      </a>
-                    </div>
-                  </div>
-                </div>
+            <ContactItem icon="phone" title="Phone">
+              <div className="flex flex-col gap-1">
+                <a href={KWEEK_LINKS.phone1} className="hover:text-blue-400 transition-colors">
+                  +216 29072208
+                </a>
+                <a href={KWEEK_LINKS.phone2} className="hover:text-blue-400 transition-colors">
+                  +216 58805779
+                </a>
               </div>
+            </ContactItem>
 
+            <ContactItem icon="globe" title="Website">
               <a
-                href={LINKS.website}
+                href={KWEEK_LINKS.website}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-4 rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white transition-colors hover:bg-white/5"
+                className="hover:text-blue-400 transition-colors"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 border border-white/10">
-                  <Icon name="globe" size={18} />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-xs uppercase tracking-wider text-gray-500">{t('linktree.website')}</div>
-                  <div className="text-sm md:text-base text-gray-200 break-all">kweektech.com</div>
-                </div>
+                kweektech.com
               </a>
+            </ContactItem>
 
-              <div className="rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white">
-                <div className="flex items-center gap-4">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 border border-white/10">
-                    <Icon name="users" size={18} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs uppercase tracking-wider text-gray-500">{t('linktree.socials')}</div>
-                    <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <a
-                        href={LINKS.linkedin}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 hover:bg-white/10 transition-colors"
-                      >
-                        <span className="flex items-center gap-2 min-w-0">
-                          <Icon name="linkedin" size={18} />
-                          <span className="text-sm font-semibold truncate">{t('linktree.linkedin')}</span>
-                        </span>
-                        <span className="text-sm text-gray-300 truncate">KweekTech</span>
-                      </a>
-
-                      <a
-                        href={LINKS.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 hover:bg-white/10 transition-colors"
-                      >
-                        <span className="flex items-center gap-2 min-w-0">
-                          <Icon name="code" size={18} />
-                          <span className="text-sm font-semibold truncate">{t('linktree.github')}</span>
-                        </span>
-                        <span className="text-sm text-gray-300 truncate">KweekTech</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
+            <ContactItem icon="users" title="Socials">
+              <div className="flex flex-wrap gap-2 mt-1">
+                <a
+                  href={KWEEK_LINKS.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm hover:bg-blue-500/20 hover:border-blue-500/30 transition-all flex items-center gap-2 text-gray-300 hover:text-white"
+                >
+                  <Icon name="linkedin" size={14} /> <span>LinkedIn</span>
+                </a>
+                <a
+                  href={KWEEK_LINKS.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm hover:bg-purple-500/20 hover:border-purple-500/30 transition-all flex items-center gap-2 text-gray-300 hover:text-white"
+                >
+                  <Icon name="code" size={14} /> <span>GitHub</span>
+                </a>
               </div>
+            </ContactItem>
+          </div>
+
+          {/* Right Column (Partner) */}
+          <div className="rounded-3xl p-6 md:p-8 border border-white/10 relative overflow-hidden flex flex-col gap-6 bg-black/40 backdrop-blur-md transition-all duration-500">
+            {/* Subtle monochrome glow */}
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-2xl font-bold text-white">{activePartner.title}</h3>
+              
+              {/* Partner Toggle */}
+              <div className="bg-white/5 p-1 rounded-full border border-white/10 flex items-center">
+                <button
+                  onClick={() => setShowCurrentPartner(true)}
+                  className={`px-3 py-1 rounded-full text-xs font-medium transition-all duration-300 ${
+                    showCurrentPartner ? 'bg-white text-black shadow-lg' : 'text-gray-400 hover:text-white'
+                  }`}
+                >
+                  Partner
+                </button>
+                
+              </div>
+            </div>
+
+            <div className="animate-fade-in-up">
+                <ContactItem icon="phone" title="Phone" isPartner>
+                <a href={activePartner.phone} className="hover:text-gray-300 transition-colors">
+                    {activePartner.displayPhone}
+                </a>
+                </ContactItem>
+
+                <ContactItem icon="globe" title="Website" isPartner>
+                <a
+                    href={activePartner.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-gray-300 transition-colors"
+                >
+                    {activePartner.displayWebsite}
+                </a>
+                </ContactItem>
+
+                <ContactItem icon="users" title="Socials" isPartner>
+                <div className="flex flex-wrap gap-2 mt-1">
+                    <a
+                    href={activePartner.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-4 py-1.5 rounded-full bg-white/10 border border-white/10 text-sm hover:bg-white/20 transition-all flex items-center gap-2 text-gray-300 hover:text-white"
+                    >
+                    <Icon name="instagram" size={14} /> <span>Instagram</span>
+                    </a>
+                </div>
+                </ContactItem>
             </div>
           </div>
         </div>
