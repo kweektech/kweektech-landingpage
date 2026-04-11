@@ -43,6 +43,7 @@ const Navbar = () => {
     { name: t('nav.contact'), href: `${baseHref}#contact` },
     { name: t('nav.cert'), href: '/certificat' },
     { name: t('nav.linktree'), href: '/linktree' },
+    { name: 'Dynamique', href: '/dynamique' },
   ];
 
   return (
