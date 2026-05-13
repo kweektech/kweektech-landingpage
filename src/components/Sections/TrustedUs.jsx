@@ -25,6 +25,8 @@ const trustedBusinesses = [
   { name: 'photo et plus', src: '/photo%20et%20plus.svg', url: 'https://photoetplus.com' },
   { name: 'portofino', src: '/portofino.png' },
   { name: 'the one', src: '/theone.png', url: 'https://theone.kweekserv.com' },
+  { name: 'gravo print', src: '/GravoPrint.png' },
+  { name: 'jm creation', src: '/JM%20creation.png' },
 ]
 
 const marqueeBusinesses = [...trustedBusinesses, ...trustedBusinesses]
