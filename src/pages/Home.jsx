@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion'
 
 import WelcomeScreen from '../components/UI/WelcomeScreen'
 import Hero from '../components/Sections/Hero'
+import TrustedUs from '../components/Sections/TrustedUs'
 import Solutions from '../components/Sections/Solutions'
 /* import Services from '../components/Sections/Services' */
 import TechStack from '../components/Sections/TechStack'
@@ -39,6 +40,7 @@ export default function Home() {
     <>
       <AnimatePresence>{isLoading && <WelcomeScreen />}</AnimatePresence>
       <Hero />
+      <TrustedUs />
       <Solutions />
       {/* <Services /> */}
       <TechStack />

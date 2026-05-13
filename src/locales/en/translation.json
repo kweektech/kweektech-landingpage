@@ -23,6 +23,12 @@
     "title": "Welcome",
     "subtitle": "Loading experience..."
   },
+  "trustedUs": {
+    "kicker": "They trusted us",
+    "title": "Brands that chose KweekTech",
+    "subtitle": "A few of the businesses we’ve supported with identity and digital presence work.",
+    "openWebsite": "Open {{name}} website"
+  },
   "industries": {
     "kicker": "Industries",
     "title": "Built for your business",

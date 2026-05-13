@@ -23,6 +23,12 @@
     "title": "Bienvenue",
     "subtitle": "Chargement de l'expérience..."
   },
+  "trustedUs": {
+    "kicker": "Ils nous ont fait confiance",
+    "title": "Des marques qui ont choisi KweekTech",
+    "subtitle": "Quelques entreprises que nous avons accompagnées sur l'identité et la presence digitale.",
+    "openWebsite": "Ouvrir le site de {{name}}"
+  },
   "industries": {
     "kicker": "Secteurs",
     "title": "Pensé pour votre activité",
